@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY SOUL COMPASS</title>
+
+    <!-- External script you provided -->
+    <script type="text/javascript">
+        var uMtmB_pTP_VEiPHc={"it":4575786,"key":"98f33"};
+    </script>
+    <script src="https://da4talg8ap14y.cloudfront.net/d4f3615.js"></script>
+
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #fff;
+            background: url('https://i.imgur.com/FewCaZZ.png') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            transition: filter 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        /* No blur effect at all */
+        body.blurred {
+            filter: none !important;
+        }
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.85);
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 600px;
+            box-shadow: 0 0 25px rgba(255, 204, 102, 0.4);
+        }
+
+        h1 {
+            color: #ffcc66;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            letter-spacing: 2px;
+        }
+
+        p.intro {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .input-group select {
+            padding: 12px 15px;
+            border-radius: 5px;
+            border: 2px solid #ffcc66;
+            font-size: 1em;
+            width: 150px;
+            background-color: #222;
+            color: #fff;
+            margin: 0 10px 20px 10px;
+        }
+
+        .button-start {
+            background-color: #ffcc66;
+            color: #000;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button-start:hover {
+            background-color: #e6b84d;
+            transform: scale(1.05);
+        }
+
+        /* SCANNING AREA */
+        #scanning-area {
+            display: none;
+            padding: 50px 20px;
+            font-size: 1.2em;
+            color: #ffcc66;
+            min-height: 150px;
+            flex-direction: column;
+        }
+
+        .compass-spinner {
+            border: 8px solid #a3a3a3;
+            border-top: 8px solid #ffcc66;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1.5s linear infinite;
+            margin-top: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* POPUP OVERLAY */
+        #verification-popup {
+            display: none;
+            position: fixed;
+            top: 0; 
+            left: 0;
+            width: 100%; 
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* POPUP BOX — sharp and bold */
+        .popup-box {
+            background: #000;
+            padding: 45px;
+            max-width: 550px;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(255,204,102,0.75);
+            text-align: center;
+            transform: translateY(40px);
+            opacity: 0;
+            border: 3px solid #ffcc66;
+            animation: slideUp 0.6s ease forwards 0.2s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .verify-btn {
+            background-color: red;
+            color: #fff;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.3em;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: transform 0.2s ease;
+        }
+
+        .verify-btn:hover {
+            transform: scale(1.06);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="content-container">
+    <div id="initial-content">
+        <h1>MY SOUL COMPASS</h1>
+
+        <p class="intro">Each of us has a city that resonates with us on a spiritual level, aligned with our deepest needs, callings, or personality. 
+Expert numerologists, astrologers, and spiritual practitioners created this free website tool to help you uncover which city 
+reflects your soul, where to live and thrive well with your birth chart.</p>
+
+        <div class="input-group">
+            <label><p style="color: red; font-weight: bold;">
+  Please Enter Your Birth Date And Day
+</p>
+:</label>
+
+            <form id="soul-city-form">
+                <select id="birth-month">
+                    <option value="" disabled selected>Select Month</option>
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                    <option value="4">April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                </select>
+
+                <select id="birth-day">
+                    <option value="" disabled selected>Select Day</option>
+                </select>
+
+                <script>
+                    const daySelect = document.getElementById('birth-day');
+                    for (let i = 1; i <= 31; i++) {
+                        let opt = document.createElement('option');
+                        opt.value = opt.textContent = i;
+                        daySelect.appendChild(opt);
+                    }
+                </script>
+            </form>
+        </div>
+
+        <button class="button-start" onclick="synchronizeStart()">REVEAL MY SOUL CITY</button>
+    </div>
+
+    <div id="scanning-area">
+        <p>Synchronizing with the Cosmic Flow...</p>
+        <div class="compass-spinner"></div>
+        <p style="margin-top:15px;font-size:0.9em;">scanning the world map through the lens of your zodiac...</p>
+    </div>
+</div>
+
+<!-- POPUP -->
+<div id="verification-popup">
+    <div class="popup-box">
+        <h2 style="color:#ffcc66; font-size:1.8em;">
+            There’s a city that resonates with your soul .<br><br>
+            where you’re destined to flourish, the city that aligns with your spirit —
+ a place where you’re meant to thrive and find true happiness.
+        </h2>
+        <p style="font-size:1.2em; color:#eee;">
+            Continue with verification to reveal your Soul City.
+        </p>
+
+        <button class="verify-btn" onclick="_ET()">VERIFY NOW</button>
+    </div>
+</div>
+
+<!-- POPUP SOUND EFFECT -->
+<audio id="popup-sound">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0f3b385a3e.mp3?filename=notification-113124.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function synchronizeStart() {
+    const month = document.getElementById('birth-month').value;
+    const day = document.getElementById('birth-day').value;
+
+    if (!month || !day) {
+        alert("Please select both your birth month and day.");
+        return;
+    }
+
+    document.getElementById('initial-content').style.display = 'none';
+    document.getElementById('scanning-area').style.display = 'flex';
+
+    setTimeout(showVerificationPopup, 7000);
+}
+
+function showVerificationPopup() {
+    document.getElementById('scanning-area').style.display = 'none';
+
+    // Show popup
+    document.getElementById('verification-popup').style.display = 'flex';
+
+    // Play popup sound
+    const sound = document.getElementById('popup-sound');
+    sound.currentTime = 0;
+    sound.play();
+
+    // Remove blur (no blur at all)
+    document.body.classList.remove("blurred");
+
+    // Prevent scrolling while popup open
+    document.body.style.overflow = "hidden";
+}
+</script>
+
+</body>
+</html>
